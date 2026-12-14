@@ -1,67 +1,112 @@
-& = Bitwise And
-        =>performs bitwise and operations ex: a=20,b=45
-               2-powers
-            20=0010100
-            45=0101101
-            -----------
-               0000100=> 4
+# Bitwise Operations
 
-| = Or
-        =>performs bitwise OR operations ex: a=20,b=45
-                    2-powers
-                    20=0010100
-                    45=0101101
-                    -----------
-                    0111101=>32+26+8+4+1=>61
+Bitwise operators perform calculations directly on the individual bits of integers.
 
-<<=Left Shift
-        =>perform bitwise LeftShift operation ex:a=20<<3
-                a=20=10100
-                  << -----
-                    101000          # adds 0 last
-                  << -----
-                   1010000           # adds 0 last
-                  << -----
-                  10100000           # adds 0 last
-                  ---------
-                  128+0+32+0+0+0+0+0=>160
+## AND (`&`)
 
-        or can use a<<b =>a* 2 power b
-            a=20,b=3=>  20 * 2 Power 3
-                        20 * 8=>160 
+Returns `1` only where both operands contain `1`.
 
+```text
+  a = 20 = 0010100
+  b = 45 = 0101101
+            --------
+  a & b =   0000100 = 4
+```
 
->>= Right Shift
-        =>perform bitwise RightShift operation ex:a=20>>3
-                        a=20=10100
-                        >> -----
-                            01010         # adds 0 first
-                        >> -----
-                            00101         # adds 0 first
-                        >> -----
-                            00010          # adds 0 first
-                        ---------
-                                2
+## OR (`|`)
 
-                or can use a>>b =>a// 2 power b
-                    a=20,b=3=>  20 // 2 Power 3
-                                20 // 8=>2 
+Returns `1` where either operand contains `1`.
 
-~ = Not
-        => performs Not Operation ex:a=20
-            20=00010100
-            ~a=11101011     #left most bit is 1 so nagative number(use ~a=-(a+1))
-            ------------
-               00010100
-            +1=00000001
-            ------------
-               00010101=>16+4+1=>21 therefore ans=-21
+```text
+  a = 20 = 0010100
+  b = 45 = 0101101
+            --------
+  a | b =   0111101
+```
 
-^ = XOR
-        =>performs bitwise XOR operations ex: a=20,b=45
-                    2-powers
-                    20=0010100
-                    45=0101101
-                    -----------
-                    0111001=>32+16+8+1=> 57
+The result is:
 
+```text
+32 + 16 + 8 + 4 + 1 = 61
+```
+
+## XOR (`^`)
+
+Returns `1` where exactly one operand contains `1`.
+
+```text
+  a = 20 = 0010100
+  b = 45 = 0101101
+            --------
+  a ^ b =   0111001
+```
+
+The result is:
+
+```text
+32 + 16 + 8 + 1 = 57
+```
+
+## Left Shift (`<<`)
+
+Shifts all bits to the left and adds zeros on the right.
+
+```text
+20 << 1 = 101000
+20 << 2 = 1010000
+20 << 3 = 10100000 = 160
+```
+
+A left shift by `b` places is equivalent to:
+
+```python
+20 << 3 == 20 * (2 ** 3)
+20 << 3 == 20 * 8
+20 << 3 == 160
+```
+
+## Right Shift (`>>`)
+
+Shifts all bits to the right and discards the rightmost bits.
+
+```text
+20 >> 1 = 01010
+20 >> 2 = 00101
+20 >> 3 = 00010 = 2
+```
+
+A right shift by `b` places is equivalent to integer division:
+
+```python
+20 >> 3 == 20 // (2 ** 3)
+20 >> 3 == 20 // 8
+20 >> 3 == 2
+```
+
+## NOT (`~`)
+
+Returns the bitwise complement of a number.
+
+```text
+  a  = 20 = 00010100
+  ~a       = 11101011
+```
+
+Python uses two's complement, so:
+
+```python
+~a == -(a + 1)
+~20 == -(20 + 1)
+~20 == -21
+```
+
+## Quick Reference
+
+| Operator | Name | Example | Result |
+|:--|:--|:--|--:|
+| `&` | AND | `20 & 45` | `4` |
+| `\|` | OR | `20 \| 45` | `61` |
+| `^` | XOR | `20 ^ 45` | `57` |
+| `<<` | Left Shift | `20 << 3` | `160` |
+| `>>` | Right Shift | `20 >> 3` | `2` |
+| `~` | NOT | `~20` | `-21` |
