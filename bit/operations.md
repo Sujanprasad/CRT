@@ -133,3 +133,67 @@ For example, because `<<` has higher precedence than `&`, `20 << 1 & 45` is eval
 | `<<` | Left Shift | `20 << 3` | `160` |
 | `>>` | Right Shift | `20 >> 3` | `2` |
 | `~` | NOT | `~20` | `-21` |
+
+## Bit Masking
+
+Bit masking is a technique used to access or modify specific bits in an integer. The mask `1 << i` represents the bit at position `i`, where the rightmost bit is at position `0`.
+
+```python
+n = 20        # 00010100
+i = 2
+mask = 1 << i # 00000100
+```
+
+### Check a Bit
+
+Use `n & (1 << i)` to check whether the bit at position `i` is set. The result is nonzero when the bit is `1` and zero when it is `0`.
+
+```python
+n = 20
+
+if n & (1 << 2):
+    print("Bit 2 is set")
+else:
+    print("Bit 2 is not set")
+```
+
+### Set a Bit
+
+Use `n | (1 << i)` to change the bit at position `i` to `1`.
+
+```python
+n = 20
+n = n | (1 << 1)
+print(n)  # 224
+```
+
+### Clear a Bit
+
+Use `n & ~(1 << i)` to change the bit at position `i` to `0`.
+
+```python
+n = 20
+n = n & ~(1 << 2)
+print(n)  # 16
+```
+
+### Toggle a Bit
+
+Use `n ^ (1 << i)` to change a `0` bit to `1` or a `1` bit to `0`.
+
+```python
+n = 20
+n = n ^ (1 << 2)
+print(n)  # 16
+
+n = n ^ (1 << 2)
+print(n)  # 20
+```
+
+| Operation | Formula | Description |
+|:--|:--|:--|
+| Check bit `i` | `n & (1 << i)` | Nonzero if set, otherwise `0` |
+| Set bit `i` | `n | (1 << i)` | Changes the bit to `1` |
+| Clear bit `i` | `n & ~(1 << i)` | Changes the bit to `0` |
+| Toggle bit `i` | `n ^ (1 << i)` | Changes `1` to `0` or `0` to `1` |
+   

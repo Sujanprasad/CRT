@@ -11,3 +11,25 @@ print(a^b)
 print(a<<3)
 print(a>>3)
 
+# n= int(input())
+# if n&1:
+#     print("Odd")
+# else:
+#     print("Even")
+
+# Bit Masking
+n=5                 # set
+n=n|(1<<1)
+print(n)
+
+n=n&~(1<<2)         # clear
+print(n)
+
+n=5
+n=n^(1<<0)          # Toggle
+print(n)
+n=n^(1<<2)
+print(n)
+
+n=n^(1<<3)
+print(n)
