@@ -33,3 +33,8 @@ print(n)
 
 n=n^(1<<3)
 print(n)
+
+n=5
+for i in range(len(bin(n)[2:])):
+    if (n&(1<<i)):
+        print(i+1,"th, have permision")
