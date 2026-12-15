@@ -1,3 +1,4 @@
+#Without Abstraction
 class Order:
     def __check_stock(self):
         print("Checking stock availability...")

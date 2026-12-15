@@ -1,6 +1,6 @@
 class User:
     def login(self):
-        print("Login Suceessful")
+        print("Login Successful")
 
 class Customer(User):
     def shop(self):

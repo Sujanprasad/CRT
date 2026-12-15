@@ -1,12 +1,13 @@
+#With Abstraction
 from abc import ABC,abstractmethod
 
 class Order(ABC):
     @abstractmethod
     def check_stock(self):
         pass
-
+    @abstractmethod
     def payment_confirmation(self):
-        print("Payment confirmed.")
+       pass
 
     def update_inventary(self):
         print("Updating inventory...")
@@ -21,6 +22,13 @@ class Order(ABC):
         self.generate_invoice()
         print("Order placed successfully!")
 
-    
-order=Order()
+
+class PlaceOrder(Order):
+    def check_stock(self):
+        print("Checking stock availability...")
+
+    def payment_confirmation(self):
+        print("Confirming payment...")
+
+order=PlaceOrder()
 order.place_order()

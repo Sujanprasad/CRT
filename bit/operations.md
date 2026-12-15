@@ -100,6 +100,29 @@ Python uses two's complement, so:
 ~20 == -21
 ```
 
+## Operator Precedence and Associativity
+
+Operators in the same row have the same precedence. Higher-precedence operators are evaluated first.
+
+| Precedence | Operators | Description | Associativity |
+|:--:|:--|:--|:--|
+| 1 (Highest) | `(...)`, `[...]`, `{...}`, `(...)` call | Grouping, containers, and function calls | Left to right |
+| 2 | `**` | Exponentiation | Right to left |
+| 3 | `+x`, `-x`, `~x` | Unary positive, negative, and NOT | Right to left |
+| 4 | `*`, `/`, `//`, `%`, `@` | Multiplication, division, and related operators | Left to right |
+| 5 | `+`, `-` | Addition and subtraction | Left to right |
+| 6 | `<<`, `>>` | Left and right shift | Left to right |
+| 7 | `&` | Bitwise AND | Left to right |
+| 8 | `^` | Bitwise XOR | Left to right |
+| 9 | `\|` | Bitwise OR | Left to right |
+| 10 | `<`, `<=`, `>`, `>=`, `==`, `!=`, `is`, `is not`, `in`, `not in` | Comparisons | Left to right |
+| 11 | `not` | Boolean NOT | Right to left |
+| 12 | `and` | Boolean AND | Left to right |
+| 13 | `or` | Boolean OR | Left to right |
+| 14 (Lowest) | `if ... else ...` | Conditional expression | Right to left |
+
+For example, because `<<` has higher precedence than `&`, `20 << 1 & 45` is evaluated as `(20 << 1) & 45`.
+
 ## Quick Reference
 
 | Operator | Name | Example | Result |
